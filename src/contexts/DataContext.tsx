@@ -30,11 +30,25 @@ function usePersisted<T>(key: string, fallback: T): [T, React.Dispatch<React.Set
   return [state, setState];
 }
 
-const DATA_VERSION = '2';
+const DATA_VERSION = '3';
 
 function migrateIfNeeded() {
   const stored = localStorage.getItem('dolce_data_version');
-  if (stored !== DATA_VERSION) {
+  if (stored === '2') {
+    const raw = localStorage.getItem('dolce_teachers');
+    if (raw) {
+      try {
+        const teachers = JSON.parse(raw);
+        const migrated = teachers.map((t: Record<string, unknown>) => ({
+          ...t,
+          instruments: t.instruments || (t.instrument ? [t.instrument as string] : []),
+        }));
+        migrated.forEach((t: Record<string, unknown>) => delete t.instrument);
+        localStorage.setItem('dolce_teachers', JSON.stringify(migrated));
+      } catch { /* ignore parse errors */ }
+    }
+    localStorage.setItem('dolce_data_version', DATA_VERSION);
+  } else if (stored !== DATA_VERSION) {
     const keys = ['dolce_students', 'dolce_teachers', 'dolce_reports', 'dolce_payments', 'dolce_spp', 'dolce_compensations', 'dolce_assets', 'dolce_certificates'];
     keys.forEach(k => localStorage.removeItem(k));
     localStorage.setItem('dolce_data_version', DATA_VERSION);

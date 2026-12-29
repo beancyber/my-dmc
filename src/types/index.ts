@@ -37,7 +37,7 @@ export interface Teacher {
   address: string;
   phone: string;
   email: string;
-  instrument: string;
+  instruments: string[];
   joinDate: string;
   status: 'active' | 'inactive';
   photo?: string;

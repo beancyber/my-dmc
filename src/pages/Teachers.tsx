@@ -9,7 +9,7 @@ import { Plus, Edit2, Trash2 } from 'lucide-react';
 
 const emptyTeacher: Omit<Teacher, 'id'> = {
   nip: '', name: '', birthDate: '', gender: 'L', address: '', phone: '', email: '',
-  instrument: 'Piano', joinDate: new Date().toISOString().split('T')[0], status: 'active',
+  instruments: [], joinDate: new Date().toISOString().split('T')[0], status: 'active',
 };
 
 export default function Teachers() {
@@ -37,7 +37,7 @@ export default function Teachers() {
   const columns = [
     { key: 'nip', label: 'NIP' },
     { key: 'name', label: 'Nama' },
-    { key: 'instrument', label: 'Instrumen' },
+    { key: 'instruments', label: 'Instrumen', render: (t: Teacher) => (t.instruments || []).join(', ') || '-' },
     { key: 'phone', label: 'Telepon' },
     { key: 'email', label: 'Email' },
     { key: 'status', label: 'Status', render: (t: Teacher) => (
@@ -61,7 +61,7 @@ export default function Teachers() {
         <DataTable
           columns={columns}
           data={teachers}
-          searchKeys={['name', 'nip', 'instrument']}
+          searchKeys={['name', 'nip']}
           actions={(item) => {
             const t = item as Teacher;
             return (
@@ -107,11 +107,29 @@ export default function Teachers() {
             <label className="block text-sm font-medium text-gray-700 mb-1">Alamat</label>
             <textarea value={form.address} onChange={e => set('address', e.target.value)} rows={2} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-pink-500 outline-none" />
           </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Instrumen</label>
-            <select value={form.instrument} onChange={e => set('instrument', e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-pink-500 outline-none">
-              {instrumentList.map(i => <option key={i} value={i}>{i}</option>)}
-            </select>
+          <div className="md:col-span-2">
+            <label className="block text-sm font-medium text-gray-700 mb-1">Instrumen <span className="text-gray-400 font-normal">(bisa pilih lebih dari 1)</span></label>
+            <div className="flex flex-wrap gap-2 p-3 border rounded-lg">
+              {instrumentList.map(i => (
+                <label key={i} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm cursor-pointer border transition-all ${
+                  (form.instruments || []).includes(i) ? 'bg-pink-600 text-white border-pink-600' : 'bg-white text-gray-600 border-gray-300 hover:border-pink-400'
+                }`}>
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={(form.instruments || []).includes(i)}
+                    onChange={e => {
+                      const current = form.instruments || [];
+                      setForm(prev => ({
+                        ...prev,
+                        instruments: e.target.checked ? [...current, i] : current.filter(x => x !== i)
+                      }));
+                    }}
+                  />
+                  {i}
+                </label>
+              ))}
+            </div>
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Tanggal Bergabung</label>
