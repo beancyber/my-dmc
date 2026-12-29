@@ -33,8 +33,8 @@ export default function Layout() {
         <div className="fixed inset-0 bg-black/40 z-20 lg:hidden" onClick={() => setSidebarOpen(false)} />
       )}
 
-      <aside className={`fixed lg:static inset-y-0 left-0 z-30 w-64 bg-gradient-to-b from-rose-900 to-rose-800 text-white transform transition-transform lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div className="p-5 border-b border-rose-700">
+      <aside className={`fixed lg:static inset-y-0 left-0 z-30 w-64 bg-gradient-to-b from-rose-900 to-rose-800 text-white transform transition-transform lg:translate-x-0 flex flex-col h-screen lg:h-auto ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className="p-5 border-b border-rose-700 flex-shrink-0">
           <div className="flex items-center gap-3">
             <img src={import.meta.env.BASE_URL + 'logo.png'} alt="Dolce Music Class" className="w-10 h-10 object-contain bg-white rounded-xl p-1" />
             <div>
@@ -44,7 +44,7 @@ export default function Layout() {
           </div>
         </div>
 
-        <nav className="p-3 flex-1 overflow-y-auto">
+        <nav className="p-3 flex-1 overflow-y-auto min-h-0">
           {filtered.map(item => {
             const active = location.pathname === item.path;
             return (
@@ -61,7 +61,7 @@ export default function Layout() {
           })}
         </nav>
 
-        <div className="p-3 border-t border-rose-700">
+        <div className="p-3 border-t border-rose-700 flex-shrink-0">
           <div className="px-4 py-2 text-xs text-rose-300 mb-2">
             <p className="font-medium text-white">{user?.name}</p>
             <p className="capitalize">{user?.role === 'admin' ? 'Administrator' : 'Pengajar'}</p>

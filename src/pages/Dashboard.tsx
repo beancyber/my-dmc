@@ -34,27 +34,27 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-gradient-to-r from-pink-600 to-rose-600 rounded-2xl p-6 text-white">
-        <div className="flex items-center gap-4">
-          <img src={import.meta.env.BASE_URL + 'logo.png'} alt="Dolce" className="w-14 h-14 object-contain bg-white rounded-xl p-1.5 shadow" />
-          <div>
-            <h1 className="text-2xl font-bold mb-1">Selamat Datang, {user?.name}!</h1>
-            <p className="text-pink-200">Kelola sekolah musik Dolce Music Class dengan mudah</p>
+      <div className="bg-gradient-to-r from-pink-600 to-rose-600 rounded-2xl p-4 sm:p-6 text-white">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <img src={import.meta.env.BASE_URL + 'logo.png'} alt="Dolce" className="w-10 h-10 sm:w-14 sm:h-14 object-contain bg-white rounded-xl p-1 sm:p-1.5 shadow flex-shrink-0" />
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-2xl font-bold mb-1 truncate">Selamat Datang, {user?.name}!</h1>
+            <p className="text-pink-200 text-xs sm:text-base">Kelola sekolah musik Dolce Music Class dengan mudah</p>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         {stats.map(stat => (
-          <div key={stat.label} className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-            <div className="flex items-center justify-between mb-3">
-              <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${stat.lightColor}`}>
-                <stat.icon className="w-5 h-5" />
+          <div key={stat.label} className="bg-white rounded-xl p-3 sm:p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+            <div className="flex items-center justify-between mb-2 sm:mb-3">
+              <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center ${stat.lightColor}`}>
+                <stat.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <TrendingUp className="w-4 h-4 text-gray-300" />
+              <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4 text-gray-300 hidden sm:block" />
             </div>
-            <p className="text-2xl font-bold text-gray-900">{stat.value}</p>
-            <p className="text-sm text-gray-500">{stat.label}</p>
+            <p className="text-lg sm:text-2xl font-bold text-gray-900 truncate">{stat.value}</p>
+            <p className="text-xs sm:text-sm text-gray-500">{stat.label}</p>
           </div>
         ))}
       </div>

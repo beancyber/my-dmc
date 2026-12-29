@@ -46,9 +46,9 @@ export default function UserManagement() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2 justify-between items-center">
+      <div className="flex flex-col sm:flex-row gap-2 justify-between sm:items-center">
         <div>
-          <h2 className="text-xl font-bold text-gray-800">Kelola Pengguna</h2>
+          <h2 className="text-lg sm:text-xl font-bold text-gray-800">Kelola Pengguna</h2>
           <p className="text-sm text-gray-500">Atur akses pengguna aplikasi</p>
         </div>
         <button onClick={openAdd} className="flex items-center gap-2 px-4 py-2 bg-pink-600 text-white rounded-lg text-sm hover:bg-pink-700"><Plus className="w-4 h-4" /> Tambah Pengguna</button>
@@ -63,7 +63,7 @@ export default function UserManagement() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border p-5">
+      <div className="bg-white rounded-xl shadow-sm border p-3 sm:p-5">
         <DataTable
           columns={columns}
           data={users}

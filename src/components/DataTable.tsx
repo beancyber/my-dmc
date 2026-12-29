@@ -42,8 +42,8 @@ export default function DataTable({ columns, data, searchKeys = [], actions, pag
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
-        <table className="w-full text-sm">
+      <div className="overflow-x-auto rounded-lg border border-gray-200 -mx-1 px-1 scrollbar-thin">
+        <table className="w-full text-sm min-w-[640px]">
           <thead>
             <tr className="bg-gray-50">
               <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">No</th>

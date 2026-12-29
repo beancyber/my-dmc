@@ -120,9 +120,9 @@ export default function SPPFormats() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2 justify-between items-center">
+      <div className="flex flex-col sm:flex-row gap-2 justify-between sm:items-center">
         <div>
-          <h2 className="text-xl font-bold text-gray-800">Format SPP</h2>
+          <h2 className="text-lg sm:text-xl font-bold text-gray-800">Format SPP</h2>
           <p className="text-sm text-gray-500">Kelola format dan tarif SPP</p>
         </div>
         <div className="flex gap-2">
@@ -131,7 +131,7 @@ export default function SPPFormats() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border p-5">
+      <div className="bg-white rounded-xl shadow-sm border p-3 sm:p-5">
         <DataTable
           columns={columns}
           data={sppFormats}

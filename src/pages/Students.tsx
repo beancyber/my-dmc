@@ -76,20 +76,20 @@ export default function Students() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2 justify-between items-center">
+      <div className="flex flex-col sm:flex-row gap-2 justify-between sm:items-center">
         <div>
-          <h2 className="text-xl font-bold text-gray-800">Data Siswa</h2>
-          <p className="text-sm text-gray-500">{students.length} siswa terdaftar</p>
+          <h2 className="text-lg sm:text-xl font-bold text-gray-800">Data Siswa</h2>
+          <p className="text-xs sm:text-sm text-gray-500">{students.length} siswa terdaftar</p>
         </div>
         <div className="flex gap-2">
-          <button onClick={exportCSV} className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50"><Download className="w-4 h-4" /> Export</button>
-          <button onClick={openAdd} className="flex items-center gap-2 px-4 py-2 bg-pink-600 text-white rounded-lg text-sm hover:bg-pink-700"><Plus className="w-4 h-4" /> Tambah Siswa</button>
+          <button onClick={exportCSV} className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 border border-gray-300 rounded-lg text-xs sm:text-sm hover:bg-gray-50"><Download className="w-4 h-4" /> Export</button>
+          <button onClick={openAdd} className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 bg-pink-600 text-white rounded-lg text-xs sm:text-sm hover:bg-pink-700"><Plus className="w-4 h-4" /> Tambah</button>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border p-5">
-        <div className="flex flex-wrap gap-3 mb-4">
-          <div className="relative flex-1 min-w-[200px]">
+      <div className="bg-white rounded-xl shadow-sm border p-3 sm:p-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-4">
+          <div className="relative sm:col-span-2 lg:col-span-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input
               type="text"
@@ -99,7 +99,7 @@ export default function Students() {
               className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none"
             />
           </div>
-          <div className="relative min-w-[180px]">
+          <div className="relative">
             <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <select
               value={filterSchool}
@@ -110,7 +110,7 @@ export default function Students() {
               {schools.filter(s => s.status === 'active').map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
           </div>
-          <div className="relative min-w-[160px]">
+          <div className="relative">
             <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <select
               value={filterInstrument}
