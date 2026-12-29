@@ -68,11 +68,6 @@ export default function Login() {
             Masuk
           </button>
 
-          <div className="mt-6 p-4 bg-pink-50 rounded-lg text-xs text-gray-500">
-            <p className="font-medium text-gray-700 mb-1">Demo Login:</p>
-            <p>Admin: admin / dolce2024</p>
-            <p>Pengajar: pengajar / pengajar123</p>
-          </div>
         </form>
 
         <p className="text-center text-rose-300 text-xs mt-6">&copy; {new Date().getFullYear()} Dolce Music Class. All rights reserved.</p>
