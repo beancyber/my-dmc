@@ -33,7 +33,7 @@ export default function Dashboard() {
     <div className="space-y-6">
       <div className="bg-gradient-to-r from-pink-600 to-rose-600 rounded-2xl p-6 text-white">
         <div className="flex items-center gap-4">
-          <img src="/logo.png" alt="Dolce" className="w-14 h-14 object-contain bg-white rounded-xl p-1.5 shadow" />
+          <img src={import.meta.env.BASE_URL + 'logo.png'} alt="Dolce" className="w-14 h-14 object-contain bg-white rounded-xl p-1.5 shadow" />
           <div>
             <h1 className="text-2xl font-bold mb-1">Selamat Datang, {user?.name}!</h1>
             <p className="text-pink-200">Kelola sekolah musik Dolce Music Class dengan mudah</p>

@@ -22,7 +22,7 @@ export default function Login() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="w-24 h-24 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-            <img src="/logo.png" alt="Dolce Music Class" className="w-20 h-20 object-contain" />
+            <img src={import.meta.env.BASE_URL + 'logo.png'} alt="Dolce Music Class" className="w-20 h-20 object-contain" />
           </div>
           <h1 className="text-3xl font-bold text-white mb-1">My DolceMusicClass</h1>
           <p className="text-rose-300">Dolce Music Class Management System</p>

@@ -35,7 +35,7 @@ export default function Layout() {
       <aside className={`fixed lg:static inset-y-0 left-0 z-30 w-64 bg-gradient-to-b from-rose-900 to-rose-800 text-white transform transition-transform lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="p-5 border-b border-rose-700">
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Dolce Music Class" className="w-10 h-10 object-contain bg-white rounded-xl p-1" />
+            <img src={import.meta.env.BASE_URL + 'logo.png'} alt="Dolce Music Class" className="w-10 h-10 object-contain bg-white rounded-xl p-1" />
             <div>
               <h1 className="font-bold text-lg leading-tight">My DolceMusicClass</h1>
               <p className="text-rose-300 text-xs">Management System</p>
