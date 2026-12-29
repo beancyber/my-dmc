@@ -32,7 +32,7 @@ function usePersisted<T>(key: string, fallback: T): [T, React.Dispatch<React.Set
   return [state, setState];
 }
 
-const DATA_VERSION = '4';
+const DATA_VERSION = '5';
 
 function migrateIfNeeded() {
   const stored = localStorage.getItem('dolce_data_version');

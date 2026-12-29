@@ -30,6 +30,7 @@ export const defaultUsers: User[] = [
 
 export const defaultSchools: School[] = [
   { id: 'SCH001', name: 'SD Tegalrejo 1', address: 'Jl. Dr. Rajiman, Tegalrejo, Yogyakarta', phone: '', principal: 'Ni Putu Sri Sutari, S.Pd., M.Pd.', level: 'SD', status: 'active', notes: '' },
+  { id: 'SCH002', name: 'SD Bopkri Gondolayu (Bogota)', address: 'Yogyakarta', phone: '', principal: 'Fransiscus Xaverius Suhari Irawan, S.E., Gr.', level: 'SD', status: 'active', notes: '' },
 ];
 
 export const defaultSPPFormats: SPPFormat[] = [
@@ -163,4 +164,10 @@ export const defaultStudents: Student[] = [
   { id: 'S042', nis: 'DMC-VKL-006', name: 'Nadin Salwa Khairunnisa', birthDate: '', birthPlace: '', gender: 'P', kelas: '2A', address: '', phone: '', parentName: '', parentPhone: '', instruments: ['Vokal'], level: 'Dasar', schoolId: 'SCH001', enrollDate: '2024-08-09', status: 'active' },
   { id: 'S043', nis: 'DMC-VKL-007', name: 'Assyifa Nur Khasanah', birthDate: '', birthPlace: '', gender: 'P', kelas: '6A', address: '', phone: '', parentName: '', parentPhone: '', instruments: ['Vokal'], level: 'Dasar', schoolId: 'SCH001', enrollDate: '2024-08-09', status: 'active' },
   { id: 'S044', nis: 'DMC-VKL-008', name: 'Regina A.M.B', birthDate: '', birthPlace: '', gender: 'P', kelas: '6B', address: '', phone: '', parentName: '', parentPhone: '', instruments: ['Vokal'], level: 'Dasar', schoolId: 'SCH001', enrollDate: '2024-08-09', status: 'active' },
+
+  // === BIOLA - SD Bopkri Gondolayu (Bogota) ===
+  { id: 'S045', nis: 'DMC-BIO-008', name: 'Gabriel Mahaga Wisanggeni', birthDate: '', birthPlace: '', gender: 'L', kelas: '2.1', address: '', phone: '', parentName: '', parentPhone: '', instruments: ['Biola'], level: 'Dasar', schoolId: 'SCH002', enrollDate: '2024-08-09', status: 'active' },
+  { id: 'S046', nis: 'DMC-BIO-009', name: 'Prisha Rotua Vionita Utomo', birthDate: '', birthPlace: '', gender: 'P', kelas: '2.2', address: '', phone: '', parentName: '', parentPhone: '', instruments: ['Biola'], level: 'Dasar', schoolId: 'SCH002', enrollDate: '2024-08-09', status: 'active' },
+  { id: 'S047', nis: 'DMC-BIO-010', name: 'Livia Putri Permana', birthDate: '', birthPlace: '', gender: 'P', kelas: '3.1', address: '', phone: '', parentName: '', parentPhone: '', instruments: ['Biola'], level: 'Dasar', schoolId: 'SCH002', enrollDate: '2024-08-09', status: 'active' },
+  { id: 'S048', nis: 'DMC-BIO-011', name: 'Elvira Nathania Helsa', birthDate: '', birthPlace: '', gender: 'P', kelas: '5.1', address: '', phone: '', parentName: '', parentPhone: '', instruments: ['Biola'], level: 'Dasar', schoolId: 'SCH002', enrollDate: '2024-08-09', status: 'active' },
 ];
