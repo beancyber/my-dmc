@@ -1,11 +1,11 @@
 import { useData } from '../contexts/DataContext';
 import { useAuth } from '../contexts/AuthContext';
-import { Users, GraduationCap, CreditCard, Package, TrendingUp, AlertCircle, CheckCircle, Music } from 'lucide-react';
+import { Users, GraduationCap, CreditCard, Package, TrendingUp, AlertCircle, CheckCircle, Music, School } from 'lucide-react';
 import { formatCurrency } from '../utils/storage';
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const { students, teachers, payments, assets, reportCards } = useData();
+  const { students, teachers, payments, assets, reportCards, schools } = useData();
 
   const activeStudents = students.filter(s => s.status === 'active').length;
   const activeTeachers = teachers.filter(t => t.status === 'active').length;
@@ -19,7 +19,10 @@ export default function Dashboard() {
   const totalAssets = assets.length;
   const assetsGood = assets.filter(a => a.condition === 'baik').length;
 
+  const activeSchools = schools.filter(s => s.status === 'active').length;
+
   const stats = [
+    { label: 'Sekolah Aktif', value: activeSchools, icon: School, color: 'bg-indigo-500', lightColor: 'bg-indigo-50 text-indigo-700' },
     { label: 'Siswa Aktif', value: activeStudents, icon: Users, color: 'bg-pink-500', lightColor: 'bg-pink-50 text-pink-700' },
     { label: 'Pengajar Aktif', value: activeTeachers, icon: GraduationCap, color: 'bg-rose-500', lightColor: 'bg-rose-50 text-rose-700' },
     { label: 'Pendapatan Bulan Ini', value: formatCurrency(totalRevenue), icon: CreditCard, color: 'bg-fuchsia-500', lightColor: 'bg-fuchsia-50 text-fuchsia-700' },
@@ -41,7 +44,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {stats.map(stat => (
           <div key={stat.label} className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between mb-3">

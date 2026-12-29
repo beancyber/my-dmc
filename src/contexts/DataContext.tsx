@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
-import type { Student, Teacher, ReportCard, Payment, SPPFormat, Compensation, Asset, Certificate } from '../types';
+import type { Student, Teacher, ReportCard, Payment, SPPFormat, Compensation, Asset, Certificate, School } from '../types';
 import { getItem, setItem } from '../utils/storage';
-import { defaultSPPFormats, defaultStudents } from '../data/seed';
+import { defaultSPPFormats, defaultStudents, defaultSchools } from '../data/seed';
 
 interface DataContextType {
   students: Student[];
@@ -20,6 +20,8 @@ interface DataContextType {
   setAssets: React.Dispatch<React.SetStateAction<Asset[]>>;
   certificates: Certificate[];
   setCertificates: React.Dispatch<React.SetStateAction<Certificate[]>>;
+  schools: School[];
+  setSchools: React.Dispatch<React.SetStateAction<School[]>>;
 }
 
 const DataContext = createContext<DataContextType | null>(null);
@@ -30,28 +32,12 @@ function usePersisted<T>(key: string, fallback: T): [T, React.Dispatch<React.Set
   return [state, setState];
 }
 
-const DATA_VERSION = '3';
+const DATA_VERSION = '4';
 
 function migrateIfNeeded() {
   const stored = localStorage.getItem('dolce_data_version');
-  if (stored === '2') {
-    for (const key of ['dolce_teachers', 'dolce_students']) {
-      const raw = localStorage.getItem(key);
-      if (raw) {
-        try {
-          const items = JSON.parse(raw);
-          const migrated = items.map((t: Record<string, unknown>) => ({
-            ...t,
-            instruments: t.instruments || (t.instrument ? [t.instrument as string] : []),
-          }));
-          migrated.forEach((t: Record<string, unknown>) => delete t.instrument);
-          localStorage.setItem(key, JSON.stringify(migrated));
-        } catch { /* ignore parse errors */ }
-      }
-    }
-    localStorage.setItem('dolce_data_version', DATA_VERSION);
-  } else if (stored !== DATA_VERSION) {
-    const keys = ['dolce_students', 'dolce_teachers', 'dolce_reports', 'dolce_payments', 'dolce_spp', 'dolce_compensations', 'dolce_assets', 'dolce_certificates'];
+  if (stored !== DATA_VERSION) {
+    const keys = ['dolce_students', 'dolce_teachers', 'dolce_reports', 'dolce_payments', 'dolce_spp', 'dolce_compensations', 'dolce_assets', 'dolce_certificates', 'dolce_schools'];
     keys.forEach(k => localStorage.removeItem(k));
     localStorage.setItem('dolce_data_version', DATA_VERSION);
   }
@@ -68,12 +54,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [compensations, setCompensations] = usePersisted<Compensation[]>('dolce_compensations', []);
   const [assets, setAssets] = usePersisted<Asset[]>('dolce_assets', []);
   const [certificates, setCertificates] = usePersisted<Certificate[]>('dolce_certificates', []);
+  const [schools, setSchools] = usePersisted<School[]>('dolce_schools', defaultSchools);
 
   return (
     <DataContext.Provider value={{
       students, setStudents, teachers, setTeachers, reportCards, setReportCards,
       payments, setPayments, sppFormats, setSppFormats, compensations, setCompensations,
-      assets, setAssets, certificates, setCertificates,
+      assets, setAssets, certificates, setCertificates, schools, setSchools,
     }}>
       {children}
     </DataContext.Provider>

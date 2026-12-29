@@ -13,6 +13,7 @@ import Compensations from './pages/Compensations';
 import Assets from './pages/Assets';
 import Certificates from './pages/Certificates';
 import UserManagement from './pages/UserManagement';
+import Schools from './pages/Schools';
 import { type ReactNode } from 'react';
 
 function PrivateRoute({ children, roles }: { children: ReactNode; roles?: string[] }) {
@@ -37,6 +38,7 @@ function AppRoutes() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Dashboard />} />
+        <Route path="/sekolah" element={<PrivateRoute roles={['admin']}><Schools /></PrivateRoute>} />
         <Route path="/siswa" element={<Students />} />
         <Route path="/pengajar" element={<PrivateRoute roles={['admin']}><Teachers /></PrivateRoute>} />
         <Route path="/rapor" element={<ReportCards />} />

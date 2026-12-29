@@ -10,13 +10,13 @@ import { Plus, Edit2, Trash2, Download } from 'lucide-react';
 const emptyStudent: Omit<Student, 'id'> = {
   nis: '', name: '', birthDate: '', birthPlace: '', gender: 'L', kelas: '',
   address: '', phone: '', parentName: '', parentPhone: '',
-  instruments: [], level: 'Dasar', school: 'SD Tegalrejo 1',
+  instruments: [], level: 'Dasar', schoolId: '',
   enrollDate: new Date().toISOString().split('T')[0],
   status: 'active',
 };
 
 export default function Students() {
-  const { students, setStudents } = useData();
+  const { students, setStudents, schools } = useData();
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Student | null>(null);
   const [form, setForm] = useState(emptyStudent);
@@ -39,7 +39,10 @@ export default function Students() {
 
   function exportCSV() {
     const headers = ['NIS','Nama','Kelas','Sekolah','Tempat Lahir','Tanggal Lahir','Gender','Instrumen','Level','Wali Murid','No. HP Wali','Status'];
-    const rows = students.map(s => [s.nis, s.name, s.kelas, s.school, s.birthPlace, s.birthDate, s.gender, (s.instruments || []).join('; '), s.level, s.parentName, s.parentPhone, s.status]);
+    const rows = students.map(s => {
+      const sch = schools.find(sc => sc.id === s.schoolId);
+      return [s.nis, s.name, s.kelas, sch?.name || '-', s.birthPlace, s.birthDate, s.gender, (s.instruments || []).join('; '), s.level, s.parentName, s.parentPhone, s.status];
+    });
     const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'data_siswa.csv'; a.click();
@@ -50,7 +53,7 @@ export default function Students() {
     { key: 'name', label: 'Nama' },
     { key: 'kelas', label: 'Kelas' },
     { key: 'instruments', label: 'Instrumen', render: (s: Student) => (s.instruments || []).join(', ') || '-' },
-    { key: 'school', label: 'Sekolah' },
+    { key: 'schoolId', label: 'Sekolah', render: (s: Student) => schools.find(sc => sc.id === s.schoolId)?.name || '-' },
     { key: 'parentName', label: 'Wali Murid' },
     { key: 'status', label: 'Status', render: (s: Student) => (
       <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${s.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
@@ -166,7 +169,10 @@ export default function Students() {
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Sekolah</label>
-            <input value={form.school} onChange={e => set('school', e.target.value)} placeholder="cth: SD Tegalrejo 1" className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-pink-500 outline-none" />
+            <select value={form.schoolId} onChange={e => set('schoolId', e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-pink-500 outline-none" required>
+              <option value="">Pilih Sekolah</option>
+              {schools.filter(s => s.status === 'active').map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+            </select>
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Tanggal Daftar</label>

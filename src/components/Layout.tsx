@@ -3,11 +3,12 @@ import { Link, useLocation, Outlet } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import {
   LayoutDashboard, Users, GraduationCap, FileText, CreditCard,
-  Wallet, Package, Award, Settings, LogOut, Menu, X
+  Wallet, Package, Award, Settings, LogOut, Menu, X, School
 } from 'lucide-react';
 
 const navItems = [
   { path: '/', label: 'Dashboard', icon: LayoutDashboard, roles: ['admin', 'pengajar'] },
+  { path: '/sekolah', label: 'Database Sekolah', icon: School, roles: ['admin'] },
   { path: '/siswa', label: 'Data Siswa', icon: Users, roles: ['admin', 'pengajar'] },
   { path: '/pengajar', label: 'Data Pengajar', icon: GraduationCap, roles: ['admin'] },
   { path: '/rapor', label: 'Rapor', icon: FileText, roles: ['admin', 'pengajar'] },

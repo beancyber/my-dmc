@@ -22,7 +22,7 @@ export interface Student {
   parentPhone: string;
   instruments: string[];
   level: string;
-  school: string;
+  schoolId: string;
   enrollDate: string;
   status: 'active' | 'inactive';
   photo?: string;
@@ -94,7 +94,7 @@ export interface SPPFormat {
 export interface Compensation {
   id: string;
   teacherId: string;
-  school: string;
+  schoolId: string;
   month: string;
   year: number;
   baseSalary: number;
@@ -122,6 +122,17 @@ export interface Asset {
   assignedTo?: string;
   notes: string;
   photo?: string;
+}
+
+export interface School {
+  id: string;
+  name: string;
+  address: string;
+  phone: string;
+  principal: string;
+  level: 'SD' | 'SMP' | 'SMA' | 'SMK' | 'TK' | 'Lainnya';
+  status: 'active' | 'inactive';
+  notes: string;
 }
 
 export interface Certificate {

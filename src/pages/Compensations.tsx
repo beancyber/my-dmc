@@ -8,14 +8,14 @@ import { Plus, Edit2, Trash2 } from 'lucide-react';
 
 const now = new Date();
 const emptyComp: Omit<Compensation, 'id'> = {
-  teacherId: '', school: 'SD Tegalrejo 1',
+  teacherId: '', schoolId: '',
   month: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`, year: now.getFullYear(),
   baseSalary: 0, totalStudents: 0, perStudentFee: 10000, bonus: 0, deductions: 0, totalAmount: 0,
   status: 'pending', notes: '',
 };
 
 export default function Compensations() {
-  const { compensations, setCompensations, teachers } = useData();
+  const { compensations, setCompensations, teachers, schools } = useData();
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Compensation | null>(null);
   const [form, setForm] = useState(emptyComp);
@@ -49,7 +49,7 @@ export default function Compensations() {
 
   const columns = [
     { key: 'teacherId', label: 'Pengajar', render: (c: Compensation) => teachers.find(t => t.id === c.teacherId)?.name || '-' },
-    { key: 'school', label: 'Sekolah' },
+    { key: 'schoolId', label: 'Sekolah', render: (c: Compensation) => schools.find(s => s.id === c.schoolId)?.name || '-' },
     { key: 'month', label: 'Bulan' },
     { key: 'totalStudents', label: 'Jml Siswa' },
     { key: 'perStudentFee', label: 'Per Siswa', render: (c: Compensation) => formatCurrency(c.perStudentFee) },
@@ -99,7 +99,10 @@ export default function Compensations() {
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Sekolah</label>
-            <input value={form.school} onChange={e => set('school', e.target.value)} placeholder="cth: SD Tegalrejo 1" className="w-full px-3 py-2 border rounded-lg text-sm" required />
+            <select value={form.schoolId} onChange={e => set('schoolId', e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm" required>
+              <option value="">Pilih Sekolah</option>
+              {schools.filter(s => s.status === 'active').map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+            </select>
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Bulan</label>
