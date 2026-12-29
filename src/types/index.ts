@@ -20,7 +20,7 @@ export interface Student {
   phone: string;
   parentName: string;
   parentPhone: string;
-  instrument: string;
+  instruments: string[];
   level: string;
   school: string;
   enrollDate: string;

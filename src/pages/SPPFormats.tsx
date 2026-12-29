@@ -39,7 +39,7 @@ export default function SPPFormats() {
   function printSPPCard() {
     const student = students.find(s => s.id === printStudentId);
     if (!student) return;
-    const spp = sppFormats.find(f => f.instrument === student.instrument && f.level === student.level);
+    const spp = sppFormats.find(f => (student.instruments || []).includes(f.instrument) && f.level === student.level);
     const w = window.open('', '_blank');
     if (!w) return;
     w.document.write(`<!DOCTYPE html><html><head><title>Kartu Pembayaran - ${student.name}</title>
@@ -66,7 +66,7 @@ export default function SPPFormats() {
       <div class="card">
         <div class="header">
           <h1>KARTU PEMBAYARAN</h1>
-          <h2>EKSTRAKURIKULER ${student.instrument.toUpperCase()}</h2>
+          <h2>EKSTRAKURIKULER ${(student.instruments || []).join(', ').toUpperCase()}</h2>
           <p>${dolceInfo.name} - ${dolceInfo.address}, ${dolceInfo.city}</p>
           <p>${dolceInfo.phone}</p>
         </div>
@@ -188,7 +188,7 @@ export default function SPPFormats() {
             <label className="block text-sm font-medium text-gray-700 mb-1">Siswa</label>
             <select value={printStudentId} onChange={e => setPrintStudentId(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm">
               <option value="">Pilih Siswa</option>
-              {students.filter(s => s.status === 'active').map(s => <option key={s.id} value={s.id}>{s.name} - {s.instrument} ({s.kelas})</option>)}
+              {students.filter(s => s.status === 'active').map(s => <option key={s.id} value={s.id}>{s.name} - {(s.instruments || []).join(', ')} ({s.kelas})</option>)}
             </select>
           </div>
           <div>
@@ -197,10 +197,10 @@ export default function SPPFormats() {
           </div>
           {printStudentId && (() => {
             const student = students.find(s => s.id === printStudentId);
-            const spp = student ? sppFormats.find(f => f.instrument === student.instrument && f.level === student.level) : null;
+            const spp = student ? sppFormats.find(f => (student.instruments || []).includes(f.instrument) && f.level === student.level) : null;
             return (
               <div className="bg-pink-50 p-4 rounded-lg text-sm">
-                <p><strong>Instrumen:</strong> {student?.instrument}</p>
+                <p><strong>Instrumen:</strong> {(student?.instruments || []).join(', ')}</p>
                 <p><strong>Level:</strong> {student?.level}</p>
                 <p><strong>SPP/Bulan:</strong> {spp ? formatCurrency(spp.amount) : <span className="text-red-500">Format SPP belum tersedia</span>}</p>
               </div>

@@ -37,7 +37,7 @@ export default function Payments() {
 
   function handleStudentChange(studentId: string) {
     const student = students.find(s => s.id === studentId);
-    const spp = student ? sppFormats.find(f => f.instrument === student.instrument && f.level === student.level) : null;
+    const spp = student ? sppFormats.find(f => (student.instruments || []).includes(f.instrument) && f.level === student.level) : null;
     setForm(prev => ({ ...prev, studentId, amount: spp?.amount || prev.amount }));
   }
 
@@ -115,7 +115,7 @@ export default function Payments() {
             <label className="block text-sm font-medium text-gray-700 mb-1">Siswa</label>
             <select value={form.studentId} onChange={e => handleStudentChange(e.target.value)} className="w-full px-3 py-2 border rounded-lg text-sm" required>
               <option value="">Pilih Siswa</option>
-              {students.filter(s => s.status === 'active').map(s => <option key={s.id} value={s.id}>{s.name} - {s.instrument}</option>)}
+              {students.filter(s => s.status === 'active').map(s => <option key={s.id} value={s.id}>{s.name} - {(s.instruments || []).join(', ')}</option>)}
             </select>
           </div>
           <div>

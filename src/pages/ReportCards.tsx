@@ -24,6 +24,7 @@ export default function ReportCards() {
   const [previewData, setPreviewData] = useState<ReportCard | null>(null);
   const [editing, setEditing] = useState<ReportCard | null>(null);
 
+  const [selectedInstrument, setSelectedInstrument] = useState('');
   const [form, setForm] = useState({
     studentId: '', teacherId: '', period: `${new Date().getFullYear()}/${new Date().getFullYear() + 1}`,
     semester: 'Ganjil', scores: [] as ScoreItem[], attendance: 0, totalMeetings: 16,
@@ -34,10 +35,15 @@ export default function ReportCards() {
     if (!form.studentId) return;
     const student = students.find(s => s.id === form.studentId);
     if (!student) return;
-    if (!editing) {
-      setForm(prev => ({ ...prev, scores: makeDefaultScores(student.instrument) }));
-    }
-  }, [form.studentId, students, editing]);
+    const instruments = student.instruments || [];
+    if (instruments.length === 1) setSelectedInstrument(instruments[0]);
+    else if (!instruments.includes(selectedInstrument)) setSelectedInstrument(instruments[0] || '');
+  }, [form.studentId, students]);
+
+  useEffect(() => {
+    if (!selectedInstrument || editing) return;
+    setForm(prev => ({ ...prev, scores: makeDefaultScores(selectedInstrument) }));
+  }, [selectedInstrument, editing]);
 
   function openAdd() {
     setForm({
@@ -126,11 +132,11 @@ export default function ReportCards() {
         <p>${dolceInfo.phone}</p>
         <p>${dolceInfo.email}</p>
       </div>
-      <div class="title">Rapor Penilaian Siswa Kelas ${student?.instrument || ''}</div>
+      <div class="title">Rapor Penilaian Siswa Kelas ${(student?.instruments || []).join(', ') || ''}</div>
       <table class="info-table">
         <tr><td class="info-label">Nama Siswa</td><td>: ${student?.name || '-'}</td></tr>
         <tr><td class="info-label">Kelas</td><td>: ${student?.kelas || '-'}</td></tr>
-        <tr><td class="info-label">Instrumen</td><td>: ${student?.instrument || '-'}</td></tr>
+        <tr><td class="info-label">Instrumen</td><td>: ${(student?.instruments || []).join(', ') || '-'}</td></tr>
         <tr><td class="info-label">Tanggal Penilaian</td><td>: ${new Date(previewData.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</td></tr>
       </table>
       <p class="section-title">1. Penilaian</p>
@@ -175,7 +181,7 @@ export default function ReportCards() {
   const columns = [
     { key: 'studentId', label: 'Siswa', render: (r: ReportCard) => {
       const s = students.find(s => s.id === r.studentId);
-      return s ? `${s.name} (${s.instrument})` : '-';
+      return s ? `${s.name} (${(s.instruments || []).join(', ')})` : '-';
     }},
     { key: 'period', label: 'Periode' },
     { key: 'semester', label: 'Semester' },
@@ -218,9 +224,22 @@ export default function ReportCards() {
               <label className="block text-sm font-medium text-gray-700 mb-1">Siswa</label>
               <select value={form.studentId} onChange={e => setForm(prev => ({ ...prev, studentId: e.target.value }))} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-pink-500 outline-none" required>
                 <option value="">Pilih Siswa</option>
-                {students.filter(s => s.status === 'active').map(s => <option key={s.id} value={s.id}>{s.name} - {s.instrument} ({s.kelas})</option>)}
+                {students.filter(s => s.status === 'active').map(s => <option key={s.id} value={s.id}>{s.name} - {(s.instruments || []).join(', ')} ({s.kelas})</option>)}
               </select>
             </div>
+            {(() => {
+              const student = students.find(s => s.id === form.studentId);
+              const instruments = student?.instruments || [];
+              if (instruments.length <= 1) return null;
+              return (
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Instrumen untuk Rapor</label>
+                  <select value={selectedInstrument} onChange={e => { setSelectedInstrument(e.target.value); setForm(prev => ({ ...prev, scores: makeDefaultScores(e.target.value) })); }} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-pink-500 outline-none" required>
+                    {instruments.map(i => <option key={i} value={i}>{i}</option>)}
+                  </select>
+                </div>
+              );
+            })()}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Pengajar</label>
               <select value={form.teacherId} onChange={e => setForm(prev => ({ ...prev, teacherId: e.target.value }))} className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-pink-500 outline-none" required>
@@ -334,11 +353,11 @@ export default function ReportCards() {
                 <p className="text-xs text-gray-500">{dolceInfo.address}, {dolceInfo.city}</p>
                 <p className="text-xs text-gray-500">{dolceInfo.phone} | {dolceInfo.email}</p>
               </div>
-              <h4 className="text-center font-bold text-pink-700">Rapor Penilaian Siswa Kelas {student?.instrument}</h4>
+              <h4 className="text-center font-bold text-pink-700">Rapor Penilaian Siswa Kelas {(student?.instruments || []).join(', ')}</h4>
               <div className="text-sm space-y-1">
                 <p><span className="font-medium w-36 inline-block">Nama Siswa</span>: {student?.name}</p>
                 <p><span className="font-medium w-36 inline-block">Kelas</span>: {student?.kelas}</p>
-                <p><span className="font-medium w-36 inline-block">Instrumen</span>: {student?.instrument}</p>
+                <p><span className="font-medium w-36 inline-block">Instrumen</span>: {(student?.instruments || []).join(', ')}</p>
                 <p><span className="font-medium w-36 inline-block">Periode</span>: {previewData.period} - Semester {previewData.semester}</p>
               </div>
               <table className="w-full text-sm border">

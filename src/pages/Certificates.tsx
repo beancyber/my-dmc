@@ -38,7 +38,7 @@ export default function Certificates() {
     const student = students.find(s => s.id === studentId);
     setForm(prev => ({
       ...prev, studentId,
-      instrument: student?.instrument || prev.instrument,
+      instrument: (student?.instruments || [])[0] || prev.instrument,
       level: student?.level || prev.level,
     }));
   }

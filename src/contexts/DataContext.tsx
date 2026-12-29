@@ -35,17 +35,19 @@ const DATA_VERSION = '3';
 function migrateIfNeeded() {
   const stored = localStorage.getItem('dolce_data_version');
   if (stored === '2') {
-    const raw = localStorage.getItem('dolce_teachers');
-    if (raw) {
-      try {
-        const teachers = JSON.parse(raw);
-        const migrated = teachers.map((t: Record<string, unknown>) => ({
-          ...t,
-          instruments: t.instruments || (t.instrument ? [t.instrument as string] : []),
-        }));
-        migrated.forEach((t: Record<string, unknown>) => delete t.instrument);
-        localStorage.setItem('dolce_teachers', JSON.stringify(migrated));
-      } catch { /* ignore parse errors */ }
+    for (const key of ['dolce_teachers', 'dolce_students']) {
+      const raw = localStorage.getItem(key);
+      if (raw) {
+        try {
+          const items = JSON.parse(raw);
+          const migrated = items.map((t: Record<string, unknown>) => ({
+            ...t,
+            instruments: t.instruments || (t.instrument ? [t.instrument as string] : []),
+          }));
+          migrated.forEach((t: Record<string, unknown>) => delete t.instrument);
+          localStorage.setItem(key, JSON.stringify(migrated));
+        } catch { /* ignore parse errors */ }
+      }
     }
     localStorage.setItem('dolce_data_version', DATA_VERSION);
   } else if (stored !== DATA_VERSION) {
