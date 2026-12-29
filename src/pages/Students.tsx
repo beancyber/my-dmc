@@ -5,7 +5,7 @@ import { generateId } from '../utils/storage';
 import { instrumentList, levelList } from '../data/seed';
 import DataTable from '../components/DataTable';
 import Modal from '../components/Modal';
-import { Plus, Edit2, Trash2, Download } from 'lucide-react';
+import { Plus, Edit2, Trash2, Download, Search, Filter } from 'lucide-react';
 
 const emptyStudent: Omit<Student, 'id'> = {
   nis: '', name: '', birthDate: '', birthPlace: '', gender: 'L', kelas: '',
@@ -20,6 +20,18 @@ export default function Students() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Student | null>(null);
   const [form, setForm] = useState(emptyStudent);
+  const [searchName, setSearchName] = useState('');
+  const [filterSchool, setFilterSchool] = useState('');
+  const [filterInstrument, setFilterInstrument] = useState('');
+
+  const filteredStudents = students.filter(s => {
+    if (searchName && !s.name.toLowerCase().includes(searchName.toLowerCase())) return false;
+    if (filterSchool && s.schoolId !== filterSchool) return false;
+    if (filterInstrument && !(s.instruments || []).includes(filterInstrument)) return false;
+    return true;
+  });
+
+  const usedInstruments = [...new Set(students.flatMap(s => s.instruments || []))].sort();
 
   function openAdd() { setForm(emptyStudent); setEditing(null); setModalOpen(true); }
   function openEdit(s: Student) { setForm(s); setEditing(s); setModalOpen(true); }
@@ -76,10 +88,54 @@ export default function Students() {
       </div>
 
       <div className="bg-white rounded-xl shadow-sm border p-5">
+        <div className="flex flex-wrap gap-3 mb-4">
+          <div className="relative flex-1 min-w-[200px]">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <input
+              type="text"
+              value={searchName}
+              onChange={e => setSearchName(e.target.value)}
+              placeholder="Cari nama siswa..."
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none"
+            />
+          </div>
+          <div className="relative min-w-[180px]">
+            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <select
+              value={filterSchool}
+              onChange={e => setFilterSchool(e.target.value)}
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none appearance-none bg-white"
+            >
+              <option value="">Semua Sekolah</option>
+              {schools.filter(s => s.status === 'active').map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
+            </select>
+          </div>
+          <div className="relative min-w-[160px]">
+            <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <select
+              value={filterInstrument}
+              onChange={e => setFilterInstrument(e.target.value)}
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-pink-500 focus:border-pink-500 outline-none appearance-none bg-white"
+            >
+              <option value="">Semua Instrumen</option>
+              {usedInstruments.map(i => <option key={i} value={i}>{i}</option>)}
+            </select>
+          </div>
+          {(searchName || filterSchool || filterInstrument) && (
+            <button
+              onClick={() => { setSearchName(''); setFilterSchool(''); setFilterInstrument(''); }}
+              className="px-3 py-2 text-sm text-pink-600 hover:bg-pink-50 rounded-lg border border-pink-200"
+            >
+              Reset
+            </button>
+          )}
+        </div>
+        {(searchName || filterSchool || filterInstrument) && (
+          <p className="text-xs text-gray-500 mb-3">Menampilkan {filteredStudents.length} dari {students.length} siswa</p>
+        )}
         <DataTable
           columns={columns}
-          data={students}
-          searchKeys={['name', 'nis']}
+          data={filteredStudents}
           actions={(item) => {
             const s = item as Student;
             return (
